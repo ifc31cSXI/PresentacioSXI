@@ -59,7 +59,7 @@ La resolució concreta d'un sistema operatiu pot consultar memòria cau, fitxer 
 | **sTLD** — genèrics patrocinats | gTLD amb una comunitat o entitat patrocinadora i criteris d'elegibilitat específics | `.edu`, `.aero`, `.cat` |
 | **ccTLD** — codis de país o territori | Normalment codis de dues lletres basats en ISO 3166-1 | `.es`, `.fr`, `.de` |
 | **Infraestructura** | Domini reservat per a funcions tècniques d'Internet | `.arpa` |
-</br>
+
 * Els sTLD són un tipus de gTLD: «patrocinat» no és una categoria paral·lela als dominis genèrics.
 * `.cat` és un gTLD patrocinat per a la comunitat lingüística i cultural catalana; no és un ccTLD.
 * La classificació administrativa no sempre coincideix amb l'ús que se'n fa: per exemple, un gTLD pot emprar-se com a marca o en una URL creativa.

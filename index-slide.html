@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serveis de configuració automàtica de xarxa</title>
+  <title>Serveis de Xarxa i Internet</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/serif.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/github.min.css">
@@ -36,17 +36,63 @@
       padding: 100px 70px 18px;
     }
 
+    .reveal .slides section pre,
+    .reveal .slides section blockquote {
+      box-sizing: border-box;
+      width: auto;
+      margin-left: 1.6rem;
+      margin-right: 1rem;
+    }
+
     .reveal .slides section .mermaid {
       width: 100%;
       text-align: center;
       border-left: 4px solid var(--deck-green);
+
     }
-    
+
+    .reveal .slides section pre.mermaid,
+    .reveal .slides section pre:has(> code.mermaid) {
+      box-sizing: border-box;
+      width: auto;
+      max-width: 100%;
+      margin-left: 1.6rem;
+      margin-right: 1rem;
+
+
+    }
+
+    .reveal .slides section img          { max-height: 450px; }
+
+   
     .reveal .slides section .mermaid svg {
       max-width: 100%;
       max-height: 75vh;
       width: auto;
       height: auto;
+    }
+
+
+
+    .reveal .slides section.mermaid-right .mermaid {
+      text-align: right;
+    }
+
+    .reveal .slides section.mermaid-right .mermaid svg {
+      display: block;
+      margin-left: auto;
+      margin-right: 0;
+    }
+    
+    .reveal .slides section.mermaid-left .mermaid {
+      text-align: left;
+      padding-left: 3em;
+    }
+
+    .reveal .slides section.mermaid-left .mermaid svg {
+      display: block;
+      margin-left: 0;
+      margin-right: auto;
     }
     
     .reveal h1,
@@ -83,12 +129,18 @@
     }
 
     .reveal h2 {
-      padding-left: 0.45em;
+      padding: 0 0 0.16em 0.45em;
       border-left: 0.12em solid var(--deck-green);
+      border-bottom: 0.03em solid var(--deck-green);
       color: var(--deck-green-dark);
     }
 
-    .reveal h3,
+    .reveal h3 {
+      padding-left: 0.4em;
+      border-left: 0.08em solid var(--deck-green);
+      color: var(--deck-green-dark);
+    }
+
     .reveal h4 {
       color: var(--deck-green-dark);
     }
@@ -103,14 +155,25 @@
       font-size: 0.80em;
     }
 
+    /* Evita que <li><p>...</p></li> redueixi la lletra dues vegades */
+.reveal li > p {
+  font-size: 1em;
+  margin: 0.3em 0;
+}
+
+/* Espaiat uniforme entre punts de llista (encara que no posis línies en blanc al .md) */
+.reveal li {
+  margin-bottom: 0.4em;
+}
+
     .reveal .slides section img {
       display: block;
       width: auto;
       height: auto;
-      max-width: 100%;
+      max-width: calc(100% - 2.6rem);
       max-height: 50vh;
       object-fit: contain;
-      margin: 0.35em 0 0 2em;
+      margin: 0.35em 1rem 0 1.6rem;
       
     }
 
@@ -158,14 +221,22 @@
       font-weight: 600;
     }
 
+.reveal pre {
+  width: auto;
+  margin-left: 3em;
+  margin-right: 2em;
+}
+
     .reveal pre code {
       border-left: 4px solid var(--deck-green);
+      padding: 0.6em 0.8em;
     }
 
     .reveal table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.58em;
+      font-size: 0.70em; /* Abans 0.58em (~23px). Ara és ~28px (més llegible) */
+      margin: 1em 0;   /* Afegeix aire per dalt i per baix de la taula */
     }
 
     .reveal th {
@@ -175,8 +246,8 @@
 
     .reveal th,
     .reveal td {
-      padding: 0.4em 0.55em;
-      border: 1px solid #d8e5d8;
+    padding: 0.35em 0.5em; /* Controla l'alçada i amplada interna de les cel·les */
+    border: 1px solid #d8e5d8;
     }
 
     .reveal tr:nth-child(even) td {
@@ -213,7 +284,7 @@
   <div class="reveal">
     <div class="slides">
       <!-- Carregador extern del fitxer Markdown -->
-      <section id="presentation-markdown"
+      <section class="presentation-markdown"
          data-separator="^\r?\n---\r?\n$"
          data-separator-vertical="^\r?\n---v\r?\n$"
          data-notes="^Note:">
@@ -226,11 +297,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/markdown/markdown.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.11.0/dist/mermaid.min.js"></script>
   <script>
     const markdownFiles = [
       "Unitat03/serveis_configuracio_automatica_xarxa.md",
       "Unitat04/serveis_dns.md",
+      "Unitat06/serveis_web.md",
+      "Unitat06/protocol_http.md",
+      "Unitat06/servidor_web.md",
+      "Unitat06/protocol_https.md",
+      "Unitat06/seguretat_servei_web.md",
       "Unitat03/file.md"
     ];
   
@@ -240,7 +316,7 @@
       : "Unitat03/serveis_configuracio_automatica_xarxa.md";
   
     document
-      .querySelector("#presentation-markdown")
+      .querySelector(".presentation-markdown")
       .setAttribute("data-markdown", selectedFile);
     // index-slide.html?md=GuiaGitGithub.md
     // index-slide.html?md=GuiaCollaboracioGit.md
@@ -248,7 +324,7 @@
 
     function resolveMarkdownImagePaths() {
       const markdownUrl = new URL(selectedFile, window.location.href);
-      document.querySelectorAll("#presentation-markdown img").forEach(image => {
+      document.querySelectorAll(".presentation-markdown img").forEach(image => {
         const source = image.getAttribute("src");
         if (source && !/^(?:[a-z][a-z\d+.-]*:|\/\/|\/|#|data:)/i.test(source)) {
           image.src = new URL(source, markdownUrl).href;
